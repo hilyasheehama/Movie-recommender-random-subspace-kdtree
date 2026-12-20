@@ -45,13 +45,4 @@ Python 3.13, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.6.1, gensim
 
 The global seed is 42. LightGCN results may differ slightly between runs, because GPU arithmetic is not repeatable bit for bit.
 
-## Reference for the data
 
-Harper, F.M. & Konstan, J.A. 2015. The MovieLens datasets: History and context. *ACM Transactions on Interactive Intelligent Systems*, 5(4), Article 19. https://doi.org/10.1145/2827872
-
-
-## Software
-
-Python 3.13, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.6.1, gensim 4.4.0, PyTorch 2.14.1, Numba 0.64.0 and Matplotlib 3.10.0.
-
-The global seed is 42. LightGCN results may differ slightly between runs, because GPU arithmetic is not repeatable bit for bit.

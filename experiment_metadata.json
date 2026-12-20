@@ -1,0 +1,426 @@
+{
+  "project": "Bipartite Graph-Based Movie Recommendation Using Random Subspace KD-Trees (V5)",
+  "config": {
+    "PROFILE": "ml-1m",
+    "DATASET": "ml-1m",
+    "RANDOM_SEED": 42,
+    "TOP_K": 10,
+    "GRAPH_THRESHOLD": 4.0,
+    "TRAIN_FRAC": 0.8,
+    "VALID_FRAC": 0.1,
+    "EMBEDDING_DIM": 64,
+    "N2V_NUM_WALKS": 10,
+    "N2V_WALK_LENGTH": 40,
+    "N2V_WINDOW": 5,
+    "N2V_EPOCHS": 5,
+    "N2V_P": 1.0,
+    "N2V_Q": 1.0,
+    "N2V_TUNE_Q": false,
+    "N2V_Q_GRID": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "N2V_WORKERS": 1,
+    "RUN_GENRE_N2V": true,
+    "LGCN_LAYERS": 3,
+    "LGCN_MAX_EPOCHS": 2000,
+    "LGCN_PATIENCE": 20,
+    "LGCN_MIN_DELTA": 0.0001,
+    "LGCN_REG": 0.0001,
+    "LGCN_BATCH": 4096,
+    "LGCN_LR": 0.002,
+    "LGCN_CKPT_EVERY": 5,
+    "LGCN_EPOCHS_RUN": 96,
+    "VALIDATION_USERS": 1000,
+    "TEST_USERS": null,
+    "VALIDATION_SEED": 2068,
+    "TEST_SEED": 3068,
+    "SUBSPACE_DIMS": [
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "TREE_COUNTS": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "NEIGHBORS_PER_TREE": [
+      50,
+      100,
+      200
+    ],
+    "RS_MODES": [
+      "rerank",
+      "fusion",
+      "per_request"
+    ],
+    "RRF_K": 60,
+    "VAL_SEEDS": [
+      101,
+      202,
+      303
+    ],
+    "TEST_SEEDS": [
+      1101,
+      1202,
+      1303,
+      1404,
+      1505
+    ],
+    "ACC_TOLERANCE": 0.07,
+    "PRIMARY_DIVERSITY": "ILD_genre",
+    "KNN_NEIGHBORS": [
+      20,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "SVD_RANKS": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      100,
+      200
+    ],
+    "RANDOM_TOPN": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      20,
+      30,
+      50,
+      100
+    ],
+    "H2_TREES": [
+      1,
+      10
+    ],
+    "H2_Q": 100,
+    "H2_SEEDS": [
+      1101,
+      1202,
+      1303
+    ],
+    "H2_MODERATE": [
+      32,
+      48
+    ],
+    "H2_VERY_SMALL": [
+      8
+    ],
+    "PPR_SIZE": 100,
+    "HEAD_SHARE": 0.2,
+    "BOOTSTRAP_REPS": 2000,
+    "ALPHA": 0.05,
+    "RS_POOL_SIZE": 40
+  },
+  "cleaning_audit": {
+    "raw_rating_rows": 1000209,
+    "rows_with_missing_values": 0,
+    "ratings_outside_0.5_5_scale": 0,
+    "exact_duplicate_rows": 0,
+    "repeated_user_movie_pairs_removed": 0,
+    "ratings_for_movies_without_metadata": 0,
+    "invalid_timestamps": 0,
+    "clean_rating_rows": 1000209,
+    "movies_without_genre": 0,
+    "distinct_genres": 18
+  },
+  "descriptives": {
+    "users": 6040,
+    "movies": 3706,
+    "ratings": 1000209,
+    "density_percent": 4.4684,
+    "ratings_per_user_median": 96.0,
+    "ratings_per_movie_median": 123.5,
+    "share_ratings_top10pct_movies": 0.4438,
+    "gini_movie_popularity": 0.6336,
+    "share_ratings_ge_threshold": 0.5752,
+    "first_rating_utc": "2000-04-25 23:05:32",
+    "last_rating_utc": "2003-02-28 17:49:50"
+  },
+  "graph": {
+    "user_nodes": 6038,
+    "movie_nodes": 3465,
+    "edges": 470016,
+    "density_percent": 2.2466,
+    "user_degree_median": 47.0,
+    "movie_degree_median": 39.0,
+    "user_degree_max": 1206,
+    "movie_degree_max": 2635,
+    "genres": 18,
+    "graph_movies_without_genre": 0
+  },
+  "leakage_share": 0.32254600881507123,
+  "embedding_info": {
+    "Node2Vec": {
+      "p": 1.0,
+      "q": 1.0,
+      "q_tuned": false,
+      "train_seconds": 215.21720457077026
+    },
+    "Node2Vec+Genre": {
+      "p": 1.0,
+      "q": 1.0,
+      "genre_nodes": 18,
+      "train_seconds": 171.9594476222992
+    },
+    "LightGCN": {
+      "layers": 3,
+      "batch": 4096,
+      "lr": 0.002,
+      "device": "cuda",
+      "best_epoch": 76,
+      "epochs_run": 96,
+      "best_val_ndcg": 0.08754688919249617,
+      "stop_reason": "early stopping",
+      "converged": true,
+      "train_seconds": 418.5780086517334
+    }
+  },
+  "selected_random_subspace_configs": {
+    "Node2Vec|rerank": {
+      "dim": 8,
+      "trees": 5,
+      "q": 100
+    },
+    "Node2Vec|fusion": {
+      "dim": 48,
+      "trees": 5,
+      "q": 50
+    },
+    "Node2Vec|per_request": {
+      "dim": 32,
+      "trees": 10,
+      "q": 200
+    },
+    "Node2Vec+Genre|rerank": {
+      "dim": 8,
+      "trees": 10,
+      "q": 50
+    },
+    "Node2Vec+Genre|fusion": {
+      "dim": 32,
+      "trees": 10,
+      "q": 100
+    },
+    "Node2Vec+Genre|per_request": {
+      "dim": 32,
+      "trees": 10,
+      "q": 50
+    },
+    "LightGCN|rerank": {
+      "dim": 8,
+      "trees": 5,
+      "q": 50
+    },
+    "LightGCN|fusion": {
+      "dim": 8,
+      "trees": 20,
+      "q": 100
+    },
+    "LightGCN|per_request": {
+      "dim": 8,
+      "trees": 20,
+      "q": 100
+    }
+  },
+  "selected_baseline_params": {
+    "Item-KNN|-": 800.0,
+    "PureSVD|-": 30.0,
+    "Random-top-N|Node2Vec": 13.0,
+    "Random-top-N|Node2Vec+Genre": 20.0,
+    "Random-top-N|LightGCN": 14.0
+  },
+  "validation_users": 1000,
+  "test_users": 5765,
+  "figures": [
+    {
+      "Figure": 1,
+      "File": "fig01_data_descriptives.png",
+      "Caption": "Rating distribution (left) and popularity long tail (right)."
+    },
+    {
+      "Figure": 2,
+      "File": "fig02_lightgcn_training.png",
+      "Caption": "LightGCN training loss and validation NDCG@10; dashed line marks the restored best epoch."
+    },
+    {
+      "Figure": 3,
+      "File": "fig03_embedding_spectrum.png",
+      "Caption": "Cumulative share of the squared length of the movie embeddings by direction."
+    },
+    {
+      "Figure": 4,
+      "File": "fig04_validation_tradeoff.png",
+      "Caption": "Validation accuracy\u2013diversity trade-off of all RS-KD configurations; circles = selected configurations."
+    },
+    {
+      "Figure": 5,
+      "File": "fig05_validation_main_effects.png",
+      "Caption": "Main effects on validation, relative to exact ranking (line style = embedding model, colour = mode)."
+    },
+    {
+      "Figure": 6,
+      "File": "fig06_validation_interaction_s_t.png",
+      "Caption": "Interaction of subspace dimension and tree count for RS-KD Per-request (validation, % change vs exact)."
+    },
+    {
+      "Figure": 7,
+      "File": "fig07_accuracy_by_subspace_dim.png",
+      "Caption": "Change in precision, recall and NDCG by subspace dimension (validation)."
+    },
+    {
+      "Figure": 8,
+      "File": "fig08_forest_plot_vs_exact.png",
+      "Caption": "Relative change of each RS-KD mode vs exact ranking with 95 % bootstrap CIs (green/red = significant after Holm, grey = not significant)."
+    },
+    {
+      "Figure": 9,
+      "File": "fig09_test_tradeoff_ild_genre.png",
+      "Caption": "Test users: accuracy vs ILD_genre per embedding (grey = standard CF and popularity)."
+    },
+    {
+      "Figure": 10,
+      "File": "fig10_test_tradeoff_novelty.png",
+      "Caption": "Test users: accuracy vs Novelty per embedding (grey = standard CF and popularity)."
+    },
+    {
+      "Figure": 11,
+      "File": "fig11_popularity_bias.png",
+      "Caption": "Popularity bias: long-tail share of recommendation lists and catalogue coverage (test)."
+    },
+    {
+      "Figure": 12,
+      "File": "fig12_repeated_requests.png",
+      "Caption": "How much the list changes for a repeated request (same index) vs after rebuilding the index."
+    }
+  ],
+  "tables": [
+    {
+      "Table": 1,
+      "File": "table01_data_audit_and_descriptives.csv",
+      "Caption": "Data-cleaning audit and descriptive statistics of the MovieLens data."
+    },
+    {
+      "Table": 2,
+      "File": "table02_split_summary.csv",
+      "Caption": "Chronological per-user split: size of each partition."
+    },
+    {
+      "Table": 3,
+      "File": "table03_bipartite_graph.csv",
+      "Caption": "Properties of the positive-training user\u2013movie bipartite graph."
+    },
+    {
+      "Table": 4,
+      "File": "table04_evaluation_support.csv",
+      "Caption": "Interactions that can be evaluated (in graph) vs cold-start."
+    },
+    {
+      "Table": 5,
+      "File": "table05_lightgcn_training_history.csv",
+      "Caption": "LightGCN training loss and validation NDCG@10 per epoch."
+    },
+    {
+      "Table": 6,
+      "File": "table06_validation_exact_embeddings.csv",
+      "Caption": "Validation performance of deterministic exact ranking for each embedding model."
+    },
+    {
+      "Table": 7,
+      "File": "table07_embedding_diagnostics.csv",
+      "Caption": "Effective dimensionality and popularity content of the movie embeddings."
+    },
+    {
+      "Table": 8,
+      "File": "table08_selected_rskd_configurations.csv",
+      "Caption": "RS-KD configurations selected on validation (max ILD_genre subject to NDCG loss <= 7%)."
+    },
+    {
+      "Table": 9,
+      "File": "table09_validation_pareto_front.csv",
+      "Caption": "Validation configurations on the NDCG\u2013ILD_genre Pareto front."
+    },
+    {
+      "Table": 10,
+      "File": "table10_validation_main_effects.csv",
+      "Caption": "Main effects of subspace dimension, tree count and neighbours per tree (validation)."
+    },
+    {
+      "Table": 11,
+      "File": "table11_accuracy_by_subspace_dim.csv",
+      "Caption": "Precision, recall and NDCG by subspace dimension, relative to exact ranking (validation, averaged over t, q and seeds)."
+    },
+    {
+      "Table": 12,
+      "File": "table12_validation_baselines.csv",
+      "Caption": "Validation results of all benchmark settings."
+    },
+    {
+      "Table": 13,
+      "File": "table13_rskd_vs_benchmarks.csv",
+      "Caption": "Relative change of each RS-KD mode vs each benchmark on the test users (95 % bootstrap CI; * = significant after Holm correction)."
+    },
+    {
+      "Table": 14,
+      "File": "table14_rq1_exact_vs_cf.csv",
+      "Caption": "Exact embedding ranking vs Item-KNN and PureSVD on the test users (95 % bootstrap CI; * = significant after Holm correction)."
+    },
+    {
+      "Table": 15,
+      "File": "table15_h2_subspace_size_test.csv",
+      "Caption": "Accuracy and genre diversity by subspace size at fixed t and q, Per-request vs exact ranking (test; * = significant after Holm correction)."
+    },
+    {
+      "Table": 16,
+      "File": "table16_h2_counts.csv",
+      "Caption": "Number of significant precision and recall losses by subspace size."
+    },
+    {
+      "Table": 17,
+      "File": "table17_main_test_results.csv",
+      "Caption": "Test results of all methods (mean \u00b1 SD over seeds for stochastic methods)."
+    },
+    {
+      "Table": 18,
+      "File": "table18_relative_change_vs_exact.csv",
+      "Caption": "Relative change (%) of each method vs exact ranking on the same embedding (test)."
+    },
+    {
+      "Table": 19,
+      "File": "table19_qualitative_example.csv",
+      "Caption": "Top-10 lists for one test user (LightGCN); \u2714 marks relevant held-out movies."
+    },
+    {
+      "Table": 20,
+      "File": "table20_objective_checklist.csv",
+      "Caption": "P50 objectives and the outputs of this run that address them."
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "gensim": "4.4.0",
+    "matplotlib": "3.10.0",
+    "numba": "0.64.0",
+    "gpu": "Tesla T4"
+  }
+}

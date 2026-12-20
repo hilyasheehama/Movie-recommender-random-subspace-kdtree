@@ -2,8 +2,6 @@
 
 # Bipartite Graph-Based Movie Recommendation Using Random Subspace KD-Trees
 
-
-
 ## About the project
 
 Recommender systems that search a fixed embedding space return the same movies each time a user asks, unless the user's history changes. This study tests whether searching only a random part of the embedding dimensions can make recommendations more diverse without losing too much accuracy.
@@ -25,8 +23,7 @@ Recommender systems that search a fixed embedding space return the same movies e
 | File or folder | Content |
 |---|---|
 | `Final_Full_notebook.ipynb` | Complete code, from data cleaning to the statistical tests |
-| `tables/` | All result tables as CSV files. `00_list_of_tables.csv` describes them |
-| `figures/` | Figures produced by the notebook. The list is in `tables/00_list_of_figures.csv` |
+| `RESULTS_V5_ml-1m (1).zip` | All result tables as CSV files (`tables` folder) and the figures produced by the notebook (`figures` folder). `tables/00_list_of_tables.csv` and `tables/00_list_of_figures.csv` describe them |
 | `experiment_metadata.json` | Settings, seeds and package versions of the final run |
 
 ## Data
@@ -41,6 +38,17 @@ The study uses the [MovieLens 1M dataset](https://grouplens.org/datasets/moviele
 4. Select `Runtime > Run all` and allow access to Google Drive, where the results are saved.
 
 For a short trial, set `RUN_PROFILE` to `"smoke"` in the same cell. Trial results are not the results of the study.
+
+## Software
+
+Python 3.13, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.6.1, gensim 4.4.0, PyTorch 2.14.1, Numba 0.64.0 and Matplotlib 3.10.0.
+
+The global seed is 42. LightGCN results may differ slightly between runs, because GPU arithmetic is not repeatable bit for bit.
+
+## Reference for the data
+
+Harper, F.M. & Konstan, J.A. 2015. The MovieLens datasets: History and context. *ACM Transactions on Interactive Intelligent Systems*, 5(4), Article 19. https://doi.org/10.1145/2827872
+
 
 ## Software
 
